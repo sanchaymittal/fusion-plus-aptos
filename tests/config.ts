@@ -11,7 +11,9 @@ const ConfigSchema = z.object({
     SRC_CHAIN_RPC: z.string().url(),
     DST_CHAIN_RPC: z.string().url(),
     SRC_CHAIN_CREATE_FORK: bool.default('true'),
-    DST_CHAIN_CREATE_FORK: bool.default('true')
+    DST_CHAIN_CREATE_FORK: bool.default('true'),
+    // Only the Aptos part needs this
+    APTOS_PRIVATE_KEY: z.string().default('')
 })
 
 const fromEnv = ConfigSchema.parse(process.env)
@@ -52,7 +54,7 @@ export const config = {
             createFork: false,
             limitOrderProtocol: '0x111111125421ca6dc452d289314280a0f8842a65',
             wrappedNative: '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
-            ownerPrivateKey: '0x9adeae9682b093f0c662acf93743caaf51520c45d52506b1fd7bf9b93561fad5',
+            ownerPrivateKey: fromEnv.APTOS_PRIVATE_KEY,
             blockNumber: 19991288,
             tokens: {
                 MY_TOKEN: {

@@ -13,13 +13,18 @@ export const aptosTransactions: Array<{
     explorerUrl: string
 }> = []
 
-// Use the friday profile private key
-const privateKey = new Ed25519PrivateKey('0xe28ab8471b770f5f3819e901177b41bec8908e5edd61a2c4b5c5ee1b314d4839')
+const APTOS_PRIVATE_KEY = process.env.APTOS_PRIVATE_KEY
+
+if (!APTOS_PRIVATE_KEY) {
+    throw new Error('Set APTOS_PRIVATE_KEY in .env')
+}
+
+const privateKey = new Ed25519PrivateKey(APTOS_PRIVATE_KEY)
 const account = Account.fromPrivateKey({privateKey})
 const accountAddress = account.accountAddress.toString()
 
 // Use the same account for maker transactions for now
-const makerPrivateKey = new Ed25519PrivateKey('0xe28ab8471b770f5f3819e901177b41bec8908e5edd61a2c4b5c5ee1b314d4839')
+const makerPrivateKey = new Ed25519PrivateKey(APTOS_PRIVATE_KEY)
 const makerAccount = Account.fromPrivateKey({privateKey: makerPrivateKey})
 const makerAddress = makerAccount.accountAddress.toString()
 
